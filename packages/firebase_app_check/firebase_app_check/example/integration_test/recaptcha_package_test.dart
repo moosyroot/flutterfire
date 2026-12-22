@@ -1,7 +1,5 @@
 // Fork-only probe; not part of the pull request.
 // ignore_for_file: do_not_use_environment, avoid_print
-import 'dart:io';
-
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_app_check_example/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -50,10 +48,7 @@ void main() {
       // The key is fake, so a token error is expected, but not ours.
       expect('$tokenError', isNot(contains(name)));
     } else {
-      expect(
-        '${Platform.isAndroid ? activateError : tokenError}',
-        contains(name),
-      );
+      expect('$activateError', contains(name));
     }
   });
 }
