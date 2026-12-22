@@ -22,7 +22,7 @@ jobs:
       - name: Prepare
         run: |
           [ "${{ matrix.package }}" = true ] || sed -i '' '/firebase_app_check_recaptcha: /d' $EXAMPLE/pubspec.yaml
-          dart .github/workflows/scripts/generate-dummy-firebase-configs.dart
+          dart .github/workflows/scripts/generate-dummy-firebase-configs.dart --app-check-native
           flutter pub get
           cd $EXAMPLE && flutter build ios --config-only --no-codesign || true
           cd - && ./.github/workflows/scripts/link-example-plugin-package-deps.sh $EXAMPLE ios
@@ -57,7 +57,7 @@ jobs:
       - name: Prepare
         run: |
           [ "${{ matrix.package }}" = true ] || sed -i '/firebase_app_check_recaptcha: /d' $EXAMPLE/pubspec.yaml
-          dart .github/workflows/scripts/generate-dummy-firebase-configs.dart
+          dart .github/workflows/scripts/generate-dummy-firebase-configs.dart --app-check-native
           flutter pub get
       - name: Release build (R8)
         run: |

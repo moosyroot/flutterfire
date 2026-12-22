@@ -209,6 +209,14 @@ void main(List<String> arguments) {
     _write(path, _firebaseOptions);
   }
 
+  if (arguments.contains('--app-check-native')) {
+    _writeNativeConfigs(
+      exampleRoot: 'packages/firebase_app_check/firebase_app_check/example',
+      androidPackageName: _liveTierBundleId,
+      appleBundleId: _liveTierBundleId,
+    );
+  }
+
   if (arguments.contains('--firestore-native')) {
     _writeNativeConfigs(
       exampleRoot: 'packages/cloud_firestore/cloud_firestore/example',
