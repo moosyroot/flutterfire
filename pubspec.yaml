@@ -23,6 +23,7 @@ workspace:
   - packages/firebase_app_check/firebase_app_check
   - packages/firebase_app_check/firebase_app_check/example
   - packages/firebase_app_check/firebase_app_check_platform_interface
+  - packages/firebase_app_check/firebase_app_check_recaptcha
   - packages/firebase_app_check/firebase_app_check_web
   - packages/firebase_app_installations/firebase_app_installations
   - packages/firebase_app_installations/firebase_app_installations/example

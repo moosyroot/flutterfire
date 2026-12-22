@@ -42,6 +42,7 @@ android {
   defaultConfig {
     minSdkVersion project.ext.minSdk
     testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    consumerProguardFiles 'consumer-rules.pro'
   }
 
   compileOptions {
@@ -67,7 +68,8 @@ android {
     implementation platform("com.google.firebase:firebase-bom:${getRootProjectExtOrCoreProperty("FirebaseSDKVersion", firebaseCoreProject)}")
     implementation 'com.google.firebase:firebase-appcheck-debug'
     implementation 'com.google.firebase:firebase-appcheck-playintegrity'
-    implementation 'com.google.firebase:firebase-appcheck-recaptcha'
+    // Added to the app by the firebase_app_check_recaptcha package.
+    compileOnly 'com.google.firebase:firebase-appcheck-recaptcha'
     implementation 'androidx.annotation:annotation:1.7.0'
   }
 }

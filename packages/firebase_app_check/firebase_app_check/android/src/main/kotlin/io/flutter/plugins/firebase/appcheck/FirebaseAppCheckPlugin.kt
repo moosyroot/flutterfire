@@ -69,7 +69,14 @@ class FirebaseAppCheckPlugin : FlutterFirebasePlugin, FlutterPlugin, FirebaseApp
           if (recaptchaSiteKey == null) {
             throw Exception("reCAPTCHA site key must not be null")
           }
-          val factory = RecaptchaAppCheckProviderFactory.getInstance(recaptchaSiteKey)
+          val factory =
+              try {
+                RecaptchaAppCheckProviderFactory.getInstance(recaptchaSiteKey)
+              } catch (e: NoClassDefFoundError) {
+                throw Exception(
+                    "AndroidReCaptchaProvider needs the firebase_app_check_recaptcha package. " +
+                        "Add it to your pubspec.yaml.")
+              }
           firebaseAppCheck.installAppCheckProviderFactory(factory)
         }
         else -> {

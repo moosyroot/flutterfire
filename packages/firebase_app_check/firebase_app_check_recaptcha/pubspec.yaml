@@ -1,0 +1,30 @@
+name: firebase_app_check_recaptcha
+description: Adds the native reCAPTCHA Enterprise SDKs that the reCAPTCHA providers of firebase_app_check need on Android and iOS.
+homepage: https://firebase.google.com/docs/app-check
+repository: https://github.com/firebase/flutterfire/tree/main/packages/firebase_app_check/firebase_app_check_recaptcha
+version: 0.1.0
+resolution: workspace
+topics:
+  - firebase
+  - app-check
+  - recaptcha
+  - security
+
+environment:
+  sdk: '^3.12.0'
+  flutter: '>=3.44.0'
+
+dependencies:
+  firebase_app_check: ^0.5.3
+  firebase_core: ^5.1.0
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: io.flutter.plugins.firebase.appcheck.recaptcha
+        pluginClass: FirebaseAppCheckRecaptchaPlugin
+      ios:
+        pluginClass: FirebaseAppCheckRecaptchaPlugin

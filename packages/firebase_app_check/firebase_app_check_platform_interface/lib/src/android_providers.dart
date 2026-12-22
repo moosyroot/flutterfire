@@ -34,6 +34,9 @@ class AndroidPlayIntegrityProvider extends AndroidAppCheckProvider {
 }
 
 /// reCAPTCHA provider for Android.
+///
+/// The app must also depend on the `firebase_app_check_recaptcha` package,
+/// which adds the reCAPTCHA Enterprise SDK. Without it, activation fails.
 class AndroidReCaptchaProvider extends AndroidAppCheckProvider {
   /// Creates an Android reCAPTCHA provider with a required [siteKey].
   const AndroidReCaptchaProvider(this.siteKey) : super('recaptcha');
